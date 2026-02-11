@@ -124,7 +124,11 @@ namespace MemoryPack.Formatters
     public sealed class InterfaceEnumerableFormatter<T> : MemoryPackFormatter<IEnumerable<T?>>
     {
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IEnumerable<T?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IEnumerable<T?>? value)
+        #endif
         {
             if (TrySerializeOptimized<TBufferWriter, IEnumerable<T?>, T?>(ref writer, ref value)) return;
 
@@ -169,7 +173,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IEnumerable<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IEnumerable<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IEnumerable<T?>? value)
+    #endif
         {
             value = reader.ReadArray<T?>();
         }
@@ -187,13 +195,21 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ICollection<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ICollection<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ICollection<T?>? value)
+    #endif
         {
             SerializeCollection<TBufferWriter, ICollection<T?>, T?>(ref writer, ref value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ICollection<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ICollection<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ICollection<T?>? value)
+    #endif
         {
             value = ReadList<T?>(ref reader);
         }
@@ -211,13 +227,21 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlyCollection<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IReadOnlyCollection<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlyCollection<T?>? value)
+    #endif
         {
             SerializeReadOnlyCollection<TBufferWriter, IReadOnlyCollection<T?>, T?>(ref writer, ref value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlyCollection<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IReadOnlyCollection<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlyCollection<T?>? value)
+    #endif
         {
             value = ReadList<T?>(ref reader);
         }
@@ -235,13 +259,21 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IList<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IList<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IList<T?>? value)
+    #endif
         {
             SerializeCollection<TBufferWriter, IList<T?>, T?>(ref writer, ref value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IList<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IList<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IList<T?>? value)
+    #endif
         {
             value = ReadList<T?>(ref reader);
         }
@@ -259,13 +291,21 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlyList<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IReadOnlyList<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlyList<T?>? value)
+    #endif
         {
             SerializeReadOnlyCollection<TBufferWriter, IReadOnlyList<T?>, T?>(ref writer, ref value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlyList<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IReadOnlyList<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlyList<T?>? value)
+    #endif
         {
             value = ReadList<T?>(ref reader);
         }
@@ -289,7 +329,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IDictionary<TKey, TValue?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -308,7 +352,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IDictionary<TKey, TValue?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -348,7 +396,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlyDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IReadOnlyDictionary<TKey, TValue?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlyDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -367,7 +419,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlyDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IReadOnlyDictionary<TKey, TValue?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlyDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -416,7 +472,11 @@ namespace MemoryPack.Formatters
 
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ILookup<TKey, TElement>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ILookup<TKey, TElement>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ILookup<TKey, TElement>? value)
+    #endif
         {
             if (value == null)
             {
@@ -434,7 +494,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ILookup<TKey, TElement>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ILookup<TKey, TElement>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ILookup<TKey, TElement>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -473,7 +537,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IGrouping<TKey, TElement>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IGrouping<TKey, TElement>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IGrouping<TKey, TElement>? value)
+    #endif
         {
             if (value == null)
             {
@@ -487,7 +555,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IGrouping<TKey, TElement>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IGrouping<TKey, TElement>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IGrouping<TKey, TElement>? value)
+    #endif
         {
             if (!reader.TryReadObjectHeader(out var count))
             {
@@ -532,7 +604,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ISet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ISet<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ISet<T?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -550,7 +626,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ISet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ISet<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ISet<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -598,7 +678,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlySet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IReadOnlySet<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IReadOnlySet<T?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -616,7 +700,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlySet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref IReadOnlySet<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref IReadOnlySet<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {

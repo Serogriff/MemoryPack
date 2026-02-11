@@ -6,7 +6,11 @@ namespace MemoryPack.Formatters;
 public sealed class LazyFormatter<T> : MemoryPackFormatter<Lazy<T?>>
 {
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref Lazy<T?>? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref Lazy<T?>? value)
+    #endif
     {
         if (value == null)
         {
@@ -19,7 +23,11 @@ public sealed class LazyFormatter<T> : MemoryPackFormatter<Lazy<T?>>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref Lazy<T?>? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref Lazy<T?>? value)
+    #endif
     {
         if (!reader.TryReadObjectHeader(out var count))
         {

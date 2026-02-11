@@ -11,7 +11,11 @@ public sealed class NullableFormatter<T> : MemoryPackFormatter<T?>
     // to keep same result, check if type is unmanaged.
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T? value)
+    #endif
     {
         if (!RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
@@ -33,7 +37,11 @@ public sealed class NullableFormatter<T> : MemoryPackFormatter<T?>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref T? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref T? value)
+    #endif
     {
         if (!RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {

@@ -8,7 +8,11 @@ public sealed class VersionFormatter : MemoryPackFormatter<Version>
     // Serialize as [Major, Minor, Build, Revision]
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref Version? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref Version? value)
+    #endif
     {
         if (value == null)
         {
@@ -20,7 +24,11 @@ public sealed class VersionFormatter : MemoryPackFormatter<Version>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref Version? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref Version? value)
+    #endif
     {
         if (!reader.TryReadObjectHeader(out var count))
         {

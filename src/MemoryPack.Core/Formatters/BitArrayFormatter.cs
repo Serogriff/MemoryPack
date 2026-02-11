@@ -10,7 +10,11 @@ public sealed class BitArrayFormatter : MemoryPackFormatter<BitArray>
     // serialize [m_length, m_array]
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref BitArray? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref BitArray? value)
+    #endif
     {
         if (value == null)
         {
@@ -25,7 +29,11 @@ public sealed class BitArrayFormatter : MemoryPackFormatter<BitArray>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref BitArray? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref BitArray? value)
+    #endif
     {
         if (!reader.TryReadObjectHeader(out var count))
         {

@@ -1,4 +1,5 @@
-﻿using MemoryPack.Formatters;
+﻿#if NET7_0_OR_GREATER
+using MemoryPack.Formatters;
 using MemoryPack.Internal;
 using System.Buffers;
 using System.Collections.Immutable;
@@ -36,7 +37,11 @@ namespace MemoryPack.Formatters
     public sealed class ImmutableArrayFormatter<T> : MemoryPackFormatter<ImmutableArray<T?>>
     {
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableArray<T?> value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableArray<T?> value)
+        #endif
         {
             if (value.IsDefault)
             {
@@ -49,7 +54,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableArray<T?> value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableArray<T?> value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableArray<T?> value)
+    #endif
         {
             var array = reader.ReadArray<T?>();
             if (array == null)
@@ -85,7 +94,11 @@ namespace MemoryPack.Formatters
     public sealed class ImmutableListFormatter<T> : MemoryPackFormatter<ImmutableList<T?>>
     {
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableList<T?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableList<T?>? value)
+        #endif
         {
             if (value == null)
             {
@@ -103,7 +116,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableList<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableList<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableList<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -142,7 +159,11 @@ namespace MemoryPack.Formatters
     public sealed class ImmutableQueueFormatter<T> : MemoryPackFormatter<ImmutableQueue<T?>>
     {
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableQueue<T?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableQueue<T?>? value)
+        #endif
         {
             if (value == null)
             {
@@ -179,7 +200,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableQueue<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableQueue<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableQueue<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -234,7 +259,11 @@ namespace MemoryPack.Formatters
     public sealed class ImmutableStackFormatter<T> : MemoryPackFormatter<ImmutableStack<T?>>
     {
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableStack<T?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableStack<T?>? value)
+        #endif
         {
             if (value == null)
             {
@@ -272,7 +301,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableStack<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableStack<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableStack<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -343,7 +376,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableDictionary<TKey, TValue?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -362,7 +399,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableDictionary<TKey, TValue?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -411,7 +452,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableHashSet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableHashSet<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableHashSet<T?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -429,7 +474,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableHashSet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableHashSet<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableHashSet<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -488,7 +537,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableSortedDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableSortedDictionary<TKey, TValue?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableSortedDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -507,7 +560,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableSortedDictionary<TKey, TValue?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableSortedDictionary<TKey, TValue?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableSortedDictionary<TKey, TValue?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -556,7 +613,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableSortedSet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ImmutableSortedSet<T?>? value)
+    #else
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ImmutableSortedSet<T?>? value)
+    #endif
         {
             if (value == null)
             {
@@ -574,7 +635,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableSortedSet<T?>? value)
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref ImmutableSortedSet<T?>? value)
+    #else
+    public override void Deserialize(ref MemoryPackReader reader, scoped ref ImmutableSortedSet<T?>? value)
+    #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -766,7 +831,11 @@ namespace MemoryPack.Formatters
     public sealed class InterfaceImmutableStackFormatter<T> : MemoryPackFormatter<IImmutableStack<T?>>
     {
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IImmutableStack<T?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IImmutableStack<T?>? value)
+        #endif
         {
             if (value == null)
             {
@@ -803,7 +872,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Deserialize(ref MemoryPackReader reader, ref IImmutableStack<T?>? value)
+        #else
         public override void Deserialize(ref MemoryPackReader reader, scoped ref IImmutableStack<T?>? value)
+        #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -874,7 +947,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IImmutableDictionary<TKey, TValue?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IImmutableDictionary<TKey, TValue?>? value)
+        #endif
         {
             if (value == null)
             {
@@ -893,7 +970,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Deserialize(ref MemoryPackReader reader, ref IImmutableDictionary<TKey, TValue?>? value)
+        #else
         public override void Deserialize(ref MemoryPackReader reader, scoped ref IImmutableDictionary<TKey, TValue?>? value)
+        #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -945,7 +1026,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref IImmutableSet<T?>? value)
+        #else
         public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref IImmutableSet<T?>? value)
+        #endif
         {
             if (value == null)
             {
@@ -963,7 +1048,11 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
+        #if NETSTANDARD2_1
+        public override void Deserialize(ref MemoryPackReader reader, ref IImmutableSet<T?>? value)
+        #else
         public override void Deserialize(ref MemoryPackReader reader, scoped ref IImmutableSet<T?>? value)
+        #endif
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -1005,3 +1094,4 @@ namespace MemoryPack.Formatters
         }
     }
 }
+#endif

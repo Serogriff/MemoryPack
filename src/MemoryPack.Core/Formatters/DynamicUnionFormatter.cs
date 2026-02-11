@@ -12,7 +12,11 @@ public sealed class DynamicUnionFormatter<T> : MemoryPackFormatter<T>
         tagToType = memoryPackUnions.ToDictionary(x => x.Tag, x => x.Type);
     }
 
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T? value)
+    #endif
     {
         if (value == null)
         {
@@ -32,7 +36,11 @@ public sealed class DynamicUnionFormatter<T> : MemoryPackFormatter<T>
         }
     }
 
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref T? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref T? value)
+    #endif
     {
         if (!reader.TryReadUnionHeader(out var tag))
         {

@@ -9,7 +9,11 @@ namespace MemoryPack.Formatters;
 public sealed class StringBuilderFormatter : MemoryPackFormatter<StringBuilder>
 {
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref StringBuilder? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref StringBuilder? value)
+    #endif
     {
         if (value == null)
         {
@@ -42,7 +46,11 @@ public sealed class StringBuilderFormatter : MemoryPackFormatter<StringBuilder>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref StringBuilder? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref StringBuilder? value)
+    #endif
     {
         if (!reader.TryReadCollectionHeader(out var length))
         {

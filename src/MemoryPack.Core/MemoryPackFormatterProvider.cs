@@ -296,7 +296,7 @@ public static partial class MemoryPackFormatterProvider
         formatterType = TryCreateGenericFormatterType(type, CollectionFormatters);
         if (formatterType != null) goto CREATE;
 
-#if !UNITY_2021_2_OR_NEWER
+#if NET7_0_OR_GREATER
         formatterType = TryCreateGenericFormatterType(type, ImmutableCollectionFormatters);
         if (formatterType != null) goto CREATE;
 #endif
@@ -423,12 +423,20 @@ internal sealed class ErrorMemoryPackFormatter<T> : MemoryPackFormatter<T>
         this.message = message;
     }
 
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T? value)
+    #endif
     {
         Throw();
     }
 
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref T? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref T? value)
+    #endif
     {
         Throw();
     }

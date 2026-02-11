@@ -64,7 +64,8 @@ public partial class MemoryPackGenerator : IIncrementalGenerator
                 var csOptions = (CSharpParseOptions)parseOptions;
                 var langVersion = csOptions.LanguageVersion;
                 var net7 = csOptions.PreprocessorSymbolNames.Contains("NET7_0_OR_GREATER");
-                return (langVersion, net7);
+                var ns21 = csOptions.PreprocessorSymbolNames.Contains("NETSTANDARD2_1");
+                return (langVersion, net7, ns21);
             })
             .WithTrackingName("MemoryPack.MemoryPackable.0_ParseOptionsProvider");
 
@@ -108,9 +109,11 @@ public partial class MemoryPackGenerator : IIncrementalGenerator
             {
                 var (typeDeclaration, compilation) = source.Left.Item1;
                 var logPath = source.Left.Item2;
-                var (langVersion, net7) = source.Right;
+                var (langVersion, net7, ns21) = source.Right;
 
-                Generate(typeDeclaration, compilation, logPath, new GeneratorContext(context, langVersion, net7));
+                Generate(typeDeclaration, compilation, logPath, new GeneratorContext(context, langVersion,
+                             isNet70OrGreater: net7,
+                             isNetStandard21: ns21));
             });
         }
         {
@@ -125,9 +128,11 @@ public partial class MemoryPackGenerator : IIncrementalGenerator
             {
                 var (typeDeclaration, compilation) = source.Left.Item1;
                 var logPath = source.Left.Item2;
-                var (langVersion, net7) = source.Right;
+                var (langVersion, net7, ns21) = source.Right;
 
-                Generate(typeDeclaration, compilation, logPath, new GeneratorContext(context, langVersion, net7));
+                Generate(typeDeclaration, compilation, logPath, new GeneratorContext(context, langVersion,
+                             isNet70OrGreater: net7,
+                             isNetStandard21: ns21));
             });
         }
     }
@@ -297,11 +302,12 @@ public partial class MemoryPackGenerator : IIncrementalGenerator
     {
         SourceProductionContext context;
 
-        public GeneratorContext(SourceProductionContext context, LanguageVersion languageVersion, bool isNet70OrGreater)
+        public GeneratorContext(SourceProductionContext context, LanguageVersion languageVersion, bool isNet70OrGreater, bool isNetStandard21 = false)
         {
             this.context = context;
             this.LanguageVersion = languageVersion;
             this.IsNet7OrGreater = isNet70OrGreater;
+            IsForUnity = isNetStandard21;
         }
 
         public CancellationToken CancellationToken => context.CancellationToken;
@@ -310,7 +316,7 @@ public partial class MemoryPackGenerator : IIncrementalGenerator
 
         public bool IsNet7OrGreater { get; }
 
-        public bool IsForUnity => false;
+        public bool IsForUnity { get; }
 
         public void AddSource(string hintName, string source)
         {

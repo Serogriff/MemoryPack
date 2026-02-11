@@ -11,7 +11,11 @@ public sealed class TwoDimensionalArrayFormatter<T> : MemoryPackFormatter<T?[,]>
     // {i-length, j-length, [total-length, values]}
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T?[,]? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T?[,]? value)
+    #endif
     {
         if (value == null)
         {
@@ -51,7 +55,11 @@ public sealed class TwoDimensionalArrayFormatter<T> : MemoryPackFormatter<T?[,]>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref T?[,]? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref T?[,]? value)
+    #endif
     {
         if (!reader.TryReadObjectHeader(out var propertyCount))
         {
@@ -122,7 +130,11 @@ public sealed class ThreeDimensionalArrayFormatter<T> : MemoryPackFormatter<T?[,
     // {i-length, j-length, k-length, [total-length, values]}
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T?[,,]? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T?[,,]? value)
+    #endif
     {
         if (value == null)
         {
@@ -162,7 +174,11 @@ public sealed class ThreeDimensionalArrayFormatter<T> : MemoryPackFormatter<T?[,
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref T?[,,]? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref T?[,,]? value)
+    #endif
     {
         if (!reader.TryReadObjectHeader(out var propertyCount))
         {
@@ -240,7 +256,11 @@ public sealed class FourDimensionalArrayFormatter<T> : MemoryPackFormatter<T?[,,
     // {i-length, j-length, k-length, l-length, [total-length, values]}
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T?[,,,]? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T?[,,,]? value)
+    #endif
     {
         if (value == null)
         {
@@ -281,7 +301,11 @@ public sealed class FourDimensionalArrayFormatter<T> : MemoryPackFormatter<T?[,,
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref T?[,,,]? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref T?[,,,]? value)
+    #endif
     {
         if (!reader.TryReadObjectHeader(out var propertyCount))
         {

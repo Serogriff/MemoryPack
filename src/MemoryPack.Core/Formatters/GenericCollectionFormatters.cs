@@ -8,7 +8,11 @@ public sealed class GenericCollectionFormatter<TCollection, TElement> : MemoryPa
     where TCollection : ICollection<TElement?>, new()
 {
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref TCollection? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref TCollection? value)
+    #endif
     {
         if (value == null)
         {
@@ -27,7 +31,11 @@ public sealed class GenericCollectionFormatter<TCollection, TElement> : MemoryPa
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref TCollection? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref TCollection? value)
+    #endif
     {
         if (!reader.TryReadCollectionHeader(out var length))
         {
@@ -57,7 +65,11 @@ public abstract class GenericSetFormatterBase<TSet, TElement> : MemoryPackFormat
     protected abstract TSet CreateSet();
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref TSet? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref TSet? value)
+    #endif
     {
         if (value == null)
         {
@@ -76,7 +88,11 @@ public abstract class GenericSetFormatterBase<TSet, TElement> : MemoryPackFormat
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref TSet? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref TSet? value)
+    #endif
     {
         if (!reader.TryReadCollectionHeader(out var length))
         {
@@ -117,7 +133,11 @@ public abstract class GenericDictionaryFormatterBase<TDictionary, TKey, TValue> 
     protected abstract TDictionary CreateDictionary();
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref TDictionary? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref TDictionary? value)
+    #endif
     {
         if (value == null)
         {
@@ -136,7 +156,11 @@ public abstract class GenericDictionaryFormatterBase<TDictionary, TKey, TValue> 
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref TDictionary? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref TDictionary? value)
+    #endif
     {
         if (!reader.TryReadCollectionHeader(out var length))
         {

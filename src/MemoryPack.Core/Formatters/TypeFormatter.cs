@@ -23,7 +23,11 @@ public sealed partial class TypeFormatter : MemoryPackFormatter<Type>
 #endif
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref Type? value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref Type? value)
+    #endif
     {
         var full = value?.AssemblyQualifiedName;
         if (full == null)
@@ -37,7 +41,11 @@ public sealed partial class TypeFormatter : MemoryPackFormatter<Type>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref Type? value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref Type? value)
+    #endif
     {
         var typeName = reader.ReadString();
         if (typeName == null)

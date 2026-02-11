@@ -10,9 +10,12 @@ namespace MemoryPack.Formatters;
 public sealed class BigIntegerFormatter : MemoryPackFormatter<BigInteger>
 {
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref BigInteger value)
+    #else
     public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref BigInteger value)
+    #endif
     {
-#if !UNITY_2021_2_OR_NEWER
         Span<byte> temp = stackalloc byte[255];
         if (value.TryWriteBytes(temp, out var written))
         {
@@ -20,7 +23,6 @@ public sealed class BigIntegerFormatter : MemoryPackFormatter<BigInteger>
             return;
         }
         else
-#endif
         {
             var byteArray = value.ToByteArray();
             writer.WriteUnmanagedArray(byteArray);
@@ -28,7 +30,11 @@ public sealed class BigIntegerFormatter : MemoryPackFormatter<BigInteger>
     }
 
     [Preserve]
+    #if NETSTANDARD2_1
+    public override void Deserialize(ref MemoryPackReader reader, ref BigInteger value)
+    #else
     public override void Deserialize(ref MemoryPackReader reader, scoped ref BigInteger value)
+    #endif
     {
         if (!reader.TryReadCollectionHeader(out var length))
         {
